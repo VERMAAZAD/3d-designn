@@ -1,0 +1,11 @@
+const I={p:"images/arch-curved-facade.webp",f:"images/arch-three-level-villa.webp",r:"images/arch-white-glass-house.webp",c:"images/arch-white-frontage.webp",w1:"images/arch-terraced-residence.webp",w2:"images/arch-firepit-courtyard.webp",w3:"images/arch-black-twin-villa.webp"};
+const $=s=>document.querySelector(s);
+$('#dl').innerHTML=["Architectural Concept Design","Site Planning","3D Visualization","Construction Drawings","Material Selection","Renovation Design","Construction Support"].map((t,i)=>`<li style="transition-delay:${.5+i*.08}s">${t}</li>`).join("");
+$('#sv').innerHTML=[["p","Architectural<br>Design"],["f","Site<br>Planning"],["r","3D<br>Visualization"],["c","Drawings &<br>Construction"]].map(([k,n],i)=>`<article class="rv" style="transition-delay:${i*.1}s"><div class="im"><img src="${I[k]}" alt="" loading="lazy"></div><div class="row"><span>${n}</span></div><a class="pill" href="#quote">Hire Now</a></article>`).join("");
+$('#wk').innerHTML=[["w1","Terraced Residence","Stepped levels with covered parking","s"],["w2","Courtyard Fire Pit House","Sunken lounge beside the pool","b"],["w3","Black Stone Villa","Symmetrical frontage with infinity pool","s"]].map(([k,n,a,c],i)=>`<figure class="rv" style="transition-delay:${i*.12}s"><div class="im ${c}"><img src="${I[k]}" alt="${n}" loading="lazy"></div><h3>${n}</h3><p>${a}</p><a class="pill" href="#quote">View Project</a></figure>`).join("");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+if(e.target.id==='st')e.target.querySelectorAll('b').forEach(b=>{const n=+b.dataset.n,d=n%1?1:0,p=b.dataset.p||'',s=b.dataset.s,t0=performance.now();
+(function f(t){const k=Math.min(1,(t-t0)/1600),v=n*(1-Math.pow(1-k,3));b.textContent=p+v.toFixed(d)+s;if(k<1)requestAnimationFrame(f)})(t0)})}),{threshold:.2});
+document.querySelectorAll('.rv,#sh').forEach(e=>io.observe(e));
+const m=$('#m'),b=$('#b');b.onclick=()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)};
+m.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.classList.remove('open');m.querySelectorAll('a').forEach(x=>x.classList.remove('on'));a.classList.add('on')});
